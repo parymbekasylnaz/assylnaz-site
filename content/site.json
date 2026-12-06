@@ -1,0 +1,359 @@
+{
+  "langs": [
+    "kk",
+    "ru",
+    "en"
+  ],
+  "default_lang": "kk",
+  "github_user": "parymbekasylnaz",
+  "github_url": "https://github.com/parymbekasylnaz",
+  "base_url": "",
+  "email": "a_parymbek@kbtu.kz",
+  "year": 2026,
+  "build_version": "1.0.0",
+  "sections": [
+    "education",
+    "subjects",
+    "projects",
+    "hobbies",
+    "plans",
+    "contact"
+  ],
+  "section_notes": {
+    "education": 60,
+    "subjects": 62,
+    "projects": 64,
+    "hobbies": 65,
+    "plans": 67,
+    "contact": 69
+  },
+  "subjects": [
+    {
+      "id": "pp1",
+      "cat": "prog",
+      "pitch": 0
+    },
+    {
+      "id": "pp2",
+      "cat": "prog",
+      "pitch": 2
+    },
+    {
+      "id": "oop",
+      "cat": "prog",
+      "pitch": 4
+    },
+    {
+      "id": "ads",
+      "cat": "prog",
+      "pitch": 5
+    },
+    {
+      "id": "db",
+      "cat": "prog",
+      "pitch": 7
+    },
+    {
+      "id": "ict",
+      "cat": "prog",
+      "pitch": 3
+    },
+    {
+      "id": "calc1",
+      "cat": "math",
+      "pitch": 6
+    },
+    {
+      "id": "calc2",
+      "cat": "math",
+      "pitch": 8
+    },
+    {
+      "id": "linalg",
+      "cat": "math",
+      "pitch": 5
+    },
+    {
+      "id": "discrete",
+      "cat": "math",
+      "pitch": 3
+    },
+    {
+      "id": "english",
+      "cat": "gen",
+      "pitch": 4
+    },
+    {
+      "id": "history",
+      "cat": "gen",
+      "pitch": 2
+    },
+    {
+      "id": "socpol",
+      "cat": "gen",
+      "pitch": 6
+    },
+    {
+      "id": "pe",
+      "cat": "gen",
+      "pitch": 1
+    }
+  ],
+  "projects": [
+    {
+      "id": "smart-campus",
+      "repo": "smart-campus-room-checker-initial",
+      "lang": "TypeScript",
+      "color": "#3178c6",
+      "tags": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Vitest"
+      ]
+    },
+    {
+      "id": "books",
+      "repo": "final-project-books",
+      "lang": "Python",
+      "color": "#3572A5",
+      "tags": [
+        "Flask",
+        "Jinja2",
+        "REST API",
+        "Telegram Bot API"
+      ]
+    },
+    {
+      "id": "fitness",
+      "repo": "1",
+      "lang": "Java",
+      "color": "#b07219",
+      "tags": [
+        "OOP",
+        "JDBC",
+        "PostgreSQL",
+        "Maven"
+      ]
+    },
+    {
+      "id": "ads",
+      "repo": "ADS",
+      "lang": "Python",
+      "color": "#3572A5",
+      "tags": [
+        "Linked lists",
+        "Algorithms"
+      ]
+    }
+  ],
+  "markings": {
+    "prelude": "about me",
+    "education": "my lanes",
+    "subjects": "the score",
+    "projects": "singles",
+    "wrapped": "wrapped",
+    "hobbies": "piano & water",
+    "moments": "moments",
+    "plans": "what's next",
+    "contact": "let's talk",
+    "tracklist": "my playlist"
+  },
+  "signature": "Asylnaz",
+  "photos": {
+    "portrait": {
+      "sizes": [
+        480,
+        640
+      ],
+      "w": 640,
+      "h": 853
+    },
+    "graduation": {
+      "sizes": [
+        480,
+        660
+      ],
+      "w": 660,
+      "h": 880
+    },
+    "aitu": {
+      "sizes": [
+        480,
+        900
+      ],
+      "w": 900,
+      "h": 1254
+    },
+    "almaty-cafe": {
+      "sizes": [
+        480,
+        900
+      ],
+      "w": 900,
+      "h": 1136
+    },
+    "expo": {
+      "sizes": [
+        480,
+        900
+      ],
+      "w": 900,
+      "h": 1280
+    },
+    "gown": {
+      "sizes": [
+        480,
+        900
+      ],
+      "w": 900,
+      "h": 1300
+    },
+    "flowers": {
+      "sizes": [
+        480,
+        900
+      ],
+      "w": 900,
+      "h": 1268
+    },
+    "black-dress": {
+      "sizes": [
+        480,
+        900
+      ],
+      "w": 900,
+      "h": 1285
+    },
+    "eighteen": {
+      "sizes": [
+        480,
+        900
+      ],
+      "w": 900,
+      "h": 1271
+    },
+    "yellow": {
+      "sizes": [
+        480,
+        900
+      ],
+      "w": 900,
+      "h": 1273
+    },
+    "selfie": {
+      "sizes": [
+        480,
+        900
+      ],
+      "w": 900,
+      "h": 1063
+    }
+  },
+  "hero_photo": "portrait",
+  "lane_photos": [
+    "graduation",
+    "aitu",
+    "almaty-cafe"
+  ],
+  "gallery": [
+    [
+      "expo",
+      "cantabile"
+    ],
+    [
+      "gown",
+      "grazioso"
+    ],
+    [
+      "flowers",
+      "dolce"
+    ],
+    [
+      "black-dress",
+      "elegante"
+    ],
+    [
+      "eighteen",
+      "festivo"
+    ],
+    [
+      "yellow",
+      "leggiero"
+    ],
+    [
+      "selfie",
+      "espressivo"
+    ]
+  ],
+  "tracks": [
+    "prelude",
+    "education",
+    "subjects",
+    "projects",
+    "wrapped",
+    "hobbies",
+    "moments",
+    "plans",
+    "contact"
+  ],
+  "track_notes": {
+    "prelude": 60,
+    "education": 62,
+    "subjects": 64,
+    "projects": 65,
+    "wrapped": 67,
+    "hobbies": 69,
+    "moments": 71,
+    "plans": 72,
+    "contact": 74
+  },
+  "cover_photo": "portrait",
+  "label_photo": "selfie",
+  "pages": [
+    {
+      "file": "about.html",
+      "key": "about",
+      "sections": [
+        "prelude",
+        "education"
+      ],
+      "script": "about me"
+    },
+    {
+      "file": "subjects.html",
+      "key": "subjects",
+      "sections": [
+        "subjects"
+      ],
+      "script": "the score"
+    },
+    {
+      "file": "projects.html",
+      "key": "projects",
+      "sections": [
+        "projects",
+        "wrapped"
+      ],
+      "script": "singles"
+    },
+    {
+      "file": "hobbies.html",
+      "key": "hobbies",
+      "sections": [
+        "hobbies",
+        "moments"
+      ],
+      "script": "piano & water"
+    },
+    {
+      "file": "contact.html",
+      "key": "contact",
+      "sections": [
+        "plans",
+        "contact"
+      ],
+      "script": "let's talk"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+%% Sequence: switching language while keeping the current section
+sequenceDiagram
+  actor V as Visitor
+  participant P as /en/index.html
+  participant JS as ui.js (initLangs)
+  participant LS as localStorage
+  participant S as InfinityFree (static files)
+  V->>P: scrolls to #projects
+  P->>JS: IntersectionObserver marks "projects" active
+  V->>P: clicks "RU" in the header
+  JS->>LS: set asyl:lang = "ru"
+  JS->>P: append "#projects" to the link
+  P->>S: GET /ru/index.html#projects
+  S-->>V: Russian page, scrolled to Projects
+  Note over V,S: Without JavaScript the plain link still opens /ru/index.html

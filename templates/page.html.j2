@@ -1,0 +1,515 @@
+{% extends "base.html.j2" %}
+{% block body_class %}{% if page_head %}page-sub page-projects{% else %}page-home{% endif %}{% endblock %}
+{% block title %}{% if page_head %}{{ page_head.title }} · {{ t.name.full }}{% else %}{{ super() }}{% endif %}{% endblock %}
+{% block main %}
+{% macro pic(id, cls='', sizes='(max-width: 700px) 90vw, 420px', lazy=True) -%}
+{%- set ph = site.photos[id] -%}
+<img class="{{ cls }}" src="{{ R }}static/photos/{{ id }}-{{ ph.sizes[0] }}.webp" srcset="{% for w in ph.sizes %}{{ R }}static/photos/{{ id }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ sizes }}" width="{{ ph.w }}" height="{{ ph.h }}" alt="{{ t.photos[id] }}"{% if lazy %} loading="lazy"{% else %} fetchpriority="high"{% endif %} decoding="async">
+{%- endmacro %}
+
+{% if page_head %}
+<section class="pagehead" id="top" aria-labelledby="page-title">
+  <p class="pagehead__bar" aria-hidden="true"><span>{{ t.album.top_left }}</span><span>{{ t.album.top_right }}</span></p>
+  <p class="pagehead__script" aria-hidden="true">{{ page_head.script }}</p>
+  <h1 class="pagehead__title" id="page-title">{{ page_head.title }}</h1>
+  <p class="pagehead__tracks">{% for x in page_head.sections %}<a href="#{{ x }}">{{ '%02d' % (site.tracks.index(x) + 1) }} · {{ t.tracks[x].t }}</a>{% endfor %}</p>
+</section>
+{% endif %}
+
+{% if 'hero' in show %}
+<!-- ALBUM -->
+<div class="intro" data-intro aria-hidden="true">
+  <div class="intro__stage">
+    <div class="intro__disc"><span class="intro__label">{{ pic(site.label_photo, '', '160px', False) }}</span></div>
+    <div class="intro__sleeve">{{ pic(site.cover_photo, '', '260px', False) }}<span>ASYLNAZ</span></div>
+  </div>
+  <p class="intro__tap">{{ t.album.intro_tap }}</p>
+  <span class="intro__skip">{{ t.album.intro_skip }} →</span>
+</div>
+
+<section class="hero album" id="top" aria-labelledby="hero-title">
+  <div class="album__bar" aria-hidden="true"><span>{{ t.album.top_left }}</span><span>{{ t.album.top_right }}</span></div>
+  <div class="album__in">
+    <div class="album__art">
+      <div class="vinyl" data-vinyl role="img" aria-label="{{ t.album.record_label }}">
+        <div class="vinyl__disc"><span class="vinyl__label">{{ pic(site.label_photo, 'vinyl__img', '180px', False) }}</span><span class="vinyl__hole"></span></div>
+      </div>
+      <svg class="tonearm" data-tonearm viewBox="0 0 120 300" aria-hidden="true">
+        <circle cx="90" cy="30" r="22" class="tonearm__base"/><circle cx="90" cy="30" r="8" class="tonearm__pin"/>
+        <path d="M90 30 L 96 200 Q 98 240 70 262" class="tonearm__arm"/>
+        <rect x="52" y="252" width="30" height="40" rx="6" transform="rotate(32 67 272)" class="tonearm__head"/>
+      </svg>
+      <figure class="cover" data-cover aria-label="{{ t.album.cover_label }}">
+        {{ pic(site.cover_photo, 'cover__img', '(max-width: 900px) 80vw, 460px', False) }}
+        <span class="cover__shine" aria-hidden="true"></span>
+      </figure>
+      <svg class="star5 star5--a" aria-hidden="true"><use href="#i-star5"/></svg>
+      <svg class="star5 star5--b" aria-hidden="true"><use href="#i-star5"/></svg>
+      <span class="cover__fig" aria-hidden="true">{{ t.album.fig }}</span>
+    </div>
+    <div class="album__info">
+      <p class="album__meet"><span>{{ t.album.meet }}</span></p>
+      <p class="album__script" aria-hidden="true">{{ site.signature }}</p>
+      <h1 class="album__title" id="hero-title"><span class="vh">{{ t.name.first }} </span><span class="album__last">{{ t.name.last }}</span><span class="vh"> {{ t.name.patronymic }}</span></h1>
+      <p class="album__oval"><span aria-hidden="true">✱</span> {{ t.album.kind }} · {{ t.album.edition }}</p>
+      <p class="album__lead">{{ t.hero.lead }}</p>
+      <div class="album__actions">
+        <button type="button" class="playbtn" data-play aria-pressed="false" aria-label="{{ t.album.play }}" data-label-play="{{ t.album.play }}" data-label-pause="{{ t.album.pause }}">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        </button>
+        <a class="btn btn--solid" href="#projects" data-magnetic><span>{{ t.hero.cta_projects }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="btn btn--line" href="#prelude" data-magnetic><span>{{ t.nav.about }}</span></a>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+    </div>
+  </div>
+  <svg class="star5 star5--c" aria-hidden="true"><use href="#i-star5"/></svg>
+  <span class="album__sign" aria-hidden="true">A.P.</span>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    {% for _ in range(2) %}<div class="marquee__group"><b>{{ t.album.now }}:</b>{% for w in t.marquee %}<span>{{ w }}</span><i>✱</i>{% endfor %}</div>{% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% if 'tracklist' in show %}
+<!-- TRACKLIST -->
+<section class="section tracklist" id="tracklist" aria-labelledby="tracklist-title">
+  <div class="tracklist__grid">
+    <header class="section__head" data-reveal>
+      <p class="eyebrow">{{ t.album.side_a }} · {{ t.album.side_b }}</p>
+      <span class="marking" aria-hidden="true">{{ site.markings.tracklist }}</span>
+      <h2 class="section__title" id="tracklist-title">{{ t.album.tracklist }}</h2>
+      
+    </header>
+    <div class="record" data-reveal>
+      <div class="record__disc" aria-hidden="true"></div>
+      <div class="record__label">
+        <p class="record__top" aria-hidden="true">Asylnaz · {{ t.album.edition }}</p>
+        <ol class="record__list">
+          {% for s in site.tracks %}<li class="track"><a class="record__track" href="#{{ s }}" data-note="{{ site.track_notes[s] }}" data-track="{{ s }}"><span class="record__n">{{ loop.index }}.</span> {{ t.tracks[s].t }}</a></li>
+          {% endfor %}
+        </ol>
+        <p class="record__bottom" aria-hidden="true">KBTU · 2026</p>
+      </div>
+      <span class="record__hole" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if 'prelude' in show %}
+<!-- 01 PRELUDE -->
+<section class="section prelude" id="prelude" aria-labelledby="prelude-title" data-section>
+  <header class="section__head" data-reveal>
+    <p class="eyebrow">{{ t.movements.prelude }}</p>
+    <span class="marking" aria-hidden="true">{{ site.markings.prelude }}</span>
+    <h2 class="section__title" id="prelude-title">{{ t.lyrics.title | em }}</h2>
+  </header>
+  <div class="prelude__grid">
+    <ol class="lyrics" data-lyrics>
+      {% for line in t.lyrics.lines %}<li class="lyric" style="--i:{{ loop.index0 }}"><span>{{ line }}</span></li>{% endfor %}
+    </ol>
+    <aside class="credits" data-reveal aria-labelledby="credits-title">
+      <h3 class="credits__t" id="credits-title">{{ t.lyrics.credits }}</h3>
+      <dl class="credits__list">
+        {% for f in t.hero.facts %}<div class="credit"><dt>{{ f.k }}</dt><dd><strong>{{ f.v }}</strong><span>{{ f.s }}</span></dd></div>
+        {% endfor %}
+      </dl>
+    </aside>
+  </div>
+</section>
+{% endif %}
+
+{% if 'education' in show %}
+<!-- II. LANES -->
+<section class="section lanes" id="education" aria-labelledby="education-title" data-section>
+  <header class="section__head" data-reveal>
+    <p class="eyebrow">{{ t.movements.education }}</p>
+    <span class="marking" aria-hidden="true">{{ site.markings.education }}</span>
+    <h2 class="section__title" id="education-title">{{ t.education.title | em }}</h2>
+    <p class="section__intro">{{ t.education.intro }}</p>
+  </header>
+  <ol class="pool" data-pool>
+    {% for e in t.education['items'] %}
+    <li class="lane{% if loop.last %} lane--now{% endif %}" style="--n:{{ loop.index0 }}" data-reveal>
+      <div class="lane__wake" aria-hidden="true"><span class="lane__swimmer"></span></div>
+      <div class="lane__num" aria-hidden="true">{{ loop.index }}</div>
+      <div class="lane__body">
+        <p class="lane__meta"><span>{{ e.lane }}</span><span>{{ e.place }}</span><span>{{ e.period }}</span>{% if loop.last %}<span class="badge">{{ t.education.now }}</span>{% endif %}</p>
+        <h3 class="lane__title">{{ e.title }}</h3>
+        <p class="lane__sub">{{ e.sub }}</p>
+        <p class="lane__text">{{ e.text }}</p>
+      </div>
+      <div class="lane__photo">{{ pic(site.lane_photos[loop.index0], '', '(max-width: 640px) 90vw, 220px') }}</div>
+      <div class="lane__rope" aria-hidden="true"></div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+{% if 'subjects' in show %}
+<!-- III. SCORE -->
+<section class="section score-sec" id="subjects" aria-labelledby="subjects-title" data-section>
+  <header class="section__head" data-reveal>
+    <p class="eyebrow">{{ t.movements.subjects }}</p>
+    <span class="marking" aria-hidden="true">{{ site.markings.subjects }}</span>
+    <h2 class="section__title" id="subjects-title">{{ t.subjects.title | em }}</h2>
+    <p class="section__intro">{{ t.subjects.intro }}</p>
+  </header>
+
+  <div class="score-ui" data-score data-reveal>
+    <div class="score-ui__bar">
+      <div class="chips" role="group" aria-label="{{ t.nav.subjects }}">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">{{ t.subjects.filters.all }} <b>{{ site.subjects|length }}</b></button>
+        {% for c in ['prog','math','gen'] %}<button type="button" class="chip chip--{{ c }}" data-filter="{{ c }}" aria-pressed="false"><i aria-hidden="true"></i>{{ t.subjects.filters[c] }} <b>{{ site.subjects|selectattr('cat','equalto',c)|list|length }}</b></button>{% endfor %}
+      </div>
+      <div class="seg" role="group" aria-label="{{ t.subjects.view_label }}">
+        <button type="button" class="seg__b" data-view="score" aria-pressed="true">{{ t.subjects.view_score }}</button>
+        <button type="button" class="seg__b" data-view="list" aria-pressed="false">{{ t.subjects.view_list }}</button>
+      </div>
+    </div>
+
+    <div class="score-wrap" data-score-view="score">
+      <div class="staff-scroll">
+        <div class="staff" role="group" aria-label="{{ t.subjects.title }}">
+          <div class="staff__lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="staff__time" aria-hidden="true"><span>4</span><span>4</span></div>
+          {% for m in measures %}<div class="staff__bar" style="left:{{ m.end }}%" aria-hidden="true"></div>
+          <span class="staff__voice staff__voice--{{ m.cat }}" style="left:{{ m.start }}%;width:{{ m.end - m.start }}%" aria-hidden="true">{{ t.subjects.filters[m.cat] }}</span>{% endfor %}
+          {% for n in notes %}
+          <button type="button" class="note note--{{ n.cat }}{% if n.pitch >= 4 %} note--down{% endif %}" style="--x:{{ n.x }}%;--y:{{ n.y }};--i:{{ loop.index0 }}" data-subject="{{ n.id }}" data-cat="{{ n.cat }}" data-midi="{{ n.midi }}" aria-label="{{ t.subjects['items'][n.id].t }}" aria-controls="score-detail">
+            <span class="note__head" aria-hidden="true"></span><span class="note__stem" aria-hidden="true"></span>
+            {% if n.ledger %}<span class="note__ledger" aria-hidden="true"></span>{% endif %}
+            <span class="note__tip" aria-hidden="true">{{ t.subjects['items'][n.id].t }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="score-detail" id="score-detail" aria-live="polite" data-score-detail>
+        <p class="score-detail__cat" data-detail-cat>{{ t.subjects.legend }}</p>
+        <h3 class="score-detail__t" data-detail-t>{{ t.subjects.detail_hint }}</h3>
+        <p class="score-detail__d" data-detail-d></p>
+        <span class="score-detail__n" aria-hidden="true" data-detail-n>♪</span>
+      </div>
+    </div>
+
+    <ul class="subject-list" data-score-view="list">
+      {% for s in site.subjects %}
+      <li class="subject subject--{{ s.cat }}" data-cat="{{ s.cat }}" id="subj-{{ s.id }}">
+        <span class="subject__cat">{{ t.subjects.filters[s.cat] }}</span>
+        <h3 class="subject__t">{{ t.subjects['items'][s.id].t }}</h3>
+        <p class="subject__d">{{ t.subjects['items'][s.id].d }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% if 'projects' in show %}
+<!-- IV. REPERTOIRE -->
+<section class="section repertoire" id="projects" aria-labelledby="projects-title" data-section>
+  <header class="section__head{% if not compact %} section__head--sub{% endif %}" data-reveal>
+    {% if compact %}<p class="eyebrow">{{ t.movements.projects }}</p>
+    <span class="marking" aria-hidden="true">{{ site.markings.projects }}</span>{% endif %}
+    <h2 class="section__title{% if not compact %} vh{% endif %}" id="projects-title">{{ t.tracks.projects.t }}</h2>
+    <p class="section__intro">{{ t.projects.intro }}</p>
+  </header>
+  {% if compact %}
+  <ul class="shelf" data-reveal>
+    {% for p in site.projects %}{% set pt = t.projects['items'][p.id] %}
+    <li class="shelf__item single--{{ p.id }}">
+      <a class="shelf__link" href="projects.html#proj-{{ p.id }}">
+        <span class="shelf__art" aria-hidden="true">
+          <span class="single__vinyl"><span></span></span>
+          <span class="single__cover"><span class="single__shape"></span><span class="single__kicker">{{ t.singles.single }} · 0{{ loop.index }}</span><span class="single__title">{{ pt.t }}</span></span>
+        </span>
+        <span class="shelf__t">{{ pt.t }}</span>
+        <span class="shelf__s">{{ pt.kind }} · {{ p.lang }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="shelf__more"><a class="btn btn--line" href="projects.html"><span>{{ t.projects.all }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></p>
+  {% else %}
+  <div class="chips chips--center" role="group" aria-label="{{ t.nav.projects }}" data-reveal>
+    <button type="button" class="chip" data-pfilter="all" aria-pressed="true">{{ t.projects.filter_all }}</button>
+    {% for l in project_langs %}<button type="button" class="chip" data-pfilter="{{ l.name }}" aria-pressed="false"><i style="background:{{ l.color }}" aria-hidden="true"></i>{{ l.name }}</button>{% endfor %}
+  </div>
+  <ul class="singles" data-cards>
+    {% for p in site.projects %}{% set pt = t.projects['items'][p.id] %}
+    <li class="card-li" id="proj-{{ p.id }}" data-lang="{{ p.lang }}" data-reveal style="--i:{{ loop.index0 }}">
+      <article class="single single--{{ p.id }}" data-tilt>
+        <div class="single__art" aria-hidden="true">
+          <span class="single__vinyl"><span></span></span>
+          <div class="single__cover">
+            <span class="single__shape"></span>
+            <span class="single__kicker">{{ t.singles.single }} · 0{{ loop.index }}</span>
+            <span class="single__title">{{ pt.t }}</span>
+            <span class="single__by">Asylnaz</span>
+          </div>
+        </div>
+        <div class="single__body">
+          <p class="single__top"><span>{{ pt.kind }}</span><span class="card__lang"><i style="background:{{ p.color }}" aria-hidden="true"></i>{{ p.lang }}</span></p>
+          <h3 class="single__t">{{ pt.t }}</h3>
+          <p class="single__d">{{ pt.d }}</p>
+          <dl class="single__credits">
+            <div><dt>{{ t.singles.written }}</dt><dd>{{ p.lang }}</dd></div>
+            <div><dt>{{ t.singles.produced }}</dt><dd>{{ p.tags | join(' · ') }}</dd></div>
+          </dl>
+          <a class="single__link" href="{{ site.github_url }}/{{ p.repo }}" target="_blank" rel="noopener noreferrer">
+            <span class="card__repo">{{ site.github_user }}/<b>{{ p.repo }}</b></span>
+            <span class="card__open">{{ t.projects.open }}<span class="vh"> ({{ t.ui.external }})</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </a>
+        </div>
+      </article>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if 'wrapped' in show %}
+<!-- 05 WRAPPED -->
+<section class="section wrapped" id="wrapped" aria-labelledby="wrapped-title">
+  <div class="wrapped__grid">
+    <header class="section__head wrapped__head" data-reveal>
+      <p class="eyebrow">{{ t.movements.wrapped }}</p>
+        <span class="marking" aria-hidden="true">{{ site.markings.wrapped }}</span>
+      <h2 class="section__title" id="wrapped-title">{{ t.wrapped.title | em }}</h2>
+      <p class="section__intro">{{ t.wrapped.intro }}</p>
+    </header>
+    <div class="receipt-wrap" data-receipt data-reveal>
+      <div class="receipt">
+        <p class="receipt__store">{{ t.wrapped.r_store }}</p>
+        <p class="receipt__sub">{{ t.wrapped.r_sub }}</p>
+        <p class="receipt__row"><span>{{ t.wrapped.r_order }} #2026</span><span>{{ build_date }}</span></p>
+        <p class="receipt__rule" aria-hidden="true"></p>
+        <ul class="receipt__items">
+          {% for sl in t.wrapped.slides[1:] %}
+          <li class="receipt__item" style="--i:{{ loop.index0 }}"><span class="receipt__k">{{ sl.k }}</span><span class="receipt__dots" aria-hidden="true"></span><span class="receipt__v">{{ sl.b | replace('\n', ' / ') }}</span><span class="receipt__s">{{ sl.s }}</span></li>
+          {% endfor %}
+        </ul>
+        <p class="receipt__rule" aria-hidden="true"></p>
+        <p class="receipt__row receipt__total"><span>{{ t.wrapped.r_total }}</span><span>{{ t.wrapped.r_total_v }}</span></p>
+        <p class="receipt__row"><span>{{ t.wrapped.r_cashier }}</span></p>
+        <div class="receipt__barcode" aria-hidden="true"></div>
+        <p class="receipt__thanks">{{ t.wrapped.r_thanks }}</p>
+      </div>
+      <svg class="star5 receipt__star" aria-hidden="true"><use href="#i-star5"/></svg>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if 'hobbies' in show %}
+<!-- V. INTERMEZZO -->
+<section class="section intermezzo" id="hobbies" aria-labelledby="hobbies-title" data-section>
+  <header class="section__head" data-reveal>
+    <p class="eyebrow">{{ t.movements.hobbies }}</p>
+    <span class="marking" aria-hidden="true">{{ site.markings.hobbies }}</span>
+    <h2 class="section__title" id="hobbies-title">{{ t.hobbies.title | em }}</h2>
+    <p class="section__intro">{{ t.hobbies.intro }}</p>
+  </header>
+
+  <div class="inter-grid">
+    <article class="panel panel--piano" id="piano" data-reveal aria-labelledby="piano-title">
+      <div class="panel__head">
+        <h3 class="panel__t" id="piano-title">{{ t.hobbies.piano_title }}</h3>
+        <p class="panel__p">{{ t.hobbies.piano_text }}</p>
+      </div>
+      <div class="piano-tools" data-piano-tools>
+        <button type="button" class="pbtn" data-piano-act="elise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>{{ t.hobbies.btn_elise }}</button>
+        <button type="button" class="pbtn pbtn--rec" data-piano-act="record" aria-pressed="false"><i aria-hidden="true"></i><span data-rec-label data-rec="{{ t.hobbies.btn_record }}" data-stop="{{ t.hobbies.btn_stop }}">{{ t.hobbies.btn_record }}</span></button>
+        <button type="button" class="pbtn" data-piano-act="play" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg>{{ t.hobbies.btn_play }}</button>
+        <button type="button" class="pbtn pbtn--ghost" data-piano-act="clear" disabled>{{ t.hobbies.btn_clear }}</button>
+      </div>
+      <div class="mini-staff" aria-label="{{ t.hobbies.staff_label }}" role="img" data-mini-staff>
+        <div class="mini-staff__lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="mini-staff__notes" data-mini-notes aria-hidden="true"></div>
+      </div>
+      <div class="piano" role="group" aria-label="{{ t.hobbies.piano_label }}" data-piano>
+        {% for k in piano_keys %}
+        <button type="button" class="pkey pkey--{{ k.color }}" data-midi="{{ k.midi }}" style="--w:{{ k.wi }}" aria-label="{% if k.key %}{{ k.key }} {% endif %}{{ k.label }}"{% if k.code %} aria-keyshortcuts="{{ k.key }}"{% endif %}>{% if k.key %}<span class="pkey__k" aria-hidden="true">{{ k.key }}</span> {% endif %}{% if k.color == 'white' and k.label.startswith('C') %}<span class="pkey__n" aria-hidden="true">{{ k.label }}</span>{% endif %}</button>
+        {% endfor %}
+      </div>
+      <p class="panel__hint">{{ t.hobbies.piano_keys_hint }}</p>
+      <p class="panel__small">{{ t.hobbies.piano_note }}</p>
+    </article>
+
+    <article class="panel panel--swim" data-reveal aria-labelledby="swim-title">
+      <div class="panel__head">
+        <h3 class="panel__t" id="swim-title">{{ t.hobbies.swim_title }}</h3>
+        <p class="panel__p">{{ t.hobbies.swim_text }}</p>
+      </div>
+      <div class="poolbox">
+        <canvas class="poolbox__c" data-swim role="img" aria-label="{{ t.hobbies.swim_label }}"></canvas>
+        <p class="poolbox__count"><b data-laps>0</b><span>{{ t.hobbies.swim_counter }}</span></p>
+      </div>
+    </article>
+
+    <article class="panel panel--acts" data-reveal aria-labelledby="acts-title">
+      <h3 class="panel__t" id="acts-title">{{ t.hobbies.activities_title }}</h3>
+      <ol class="acts">
+        {% for a in t.hobbies.activities %}
+        <li class="act" style="--i:{{ loop.index0 }}">
+          <span class="act__dot" aria-hidden="true"></span>
+          <h4 class="act__t">{{ a.t }}</h4>
+          <p class="act__s">{{ a.s }}</p>
+          <p class="act__d">{{ a.d }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+    </article>
+  </div>
+</section>
+{% endif %}
+
+{% if 'moments' in show %}
+<!-- MOMENTS -->
+<section class="section moments" id="moments" aria-labelledby="moments-title">
+  <header class="section__head" data-reveal>
+    <p class="eyebrow">{{ t.moments.eyebrow }}</p>
+    <span class="marking" aria-hidden="true">{{ site.markings.moments }}</span>
+    <h2 class="section__title" id="moments-title">{{ t.moments.title | em }}</h2>
+    <p class="section__intro">{{ t.moments.intro }}</p>
+  </header>
+  <div class="strip-tools" data-reveal>
+    <button type="button" class="round" data-strip="prev" aria-label="{{ t.moments.prev }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button type="button" class="round" data-strip="next" aria-label="{{ t.moments.next }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+  <ul class="strip" data-gallery aria-label="{{ t.moments.label }}">
+    {% for g in site.gallery %}
+    <li class="frame" style="--i:{{ loop.index0 }};--tilt:{{ [-3, 2.5, -1.5, 3, -2.5, 1.5, -2][loop.index0 % 7] }}deg">
+      <button type="button" class="frame__btn" data-photo="{{ g[0] }}" data-index="{{ loop.index0 }}" aria-label="{{ g[1] }}: {{ t.moments.open }}, {{ t.photos[g[0]] }}">
+        <svg class="clip" aria-hidden="true"><use href="#i-binder"/></svg>
+        <span class="frame__arch">{{ pic(g[0], '', '(max-width: 700px) 70vw, 340px') }}</span>
+        <span class="frame__mark" aria-hidden="true">{{ g[1] }}</span>
+      </button>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<dialog class="lightbox" data-lightbox aria-label="{{ t.moments.label }}" data-counter="{{ t.moments.counter }}">
+  <div class="lightbox__in">
+    <figure class="lightbox__fig">
+      <img class="lightbox__img" data-lb-img alt="" width="900" height="1200">
+      <figcaption class="lightbox__cap"><span data-lb-cap></span><span class="lightbox__count" data-lb-count></span></figcaption>
+    </figure>
+    <button type="button" class="round lightbox__prev" data-lb="prev" aria-label="{{ t.moments.prev }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button type="button" class="round lightbox__next" data-lb="next" aria-label="{{ t.moments.next }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button type="button" class="round lightbox__close" data-lb="close" aria-label="{{ t.moments.close }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</dialog>
+{% endif %}
+
+{% if 'plans' in show %}
+<!-- VI. ENCORE -->
+<section class="section encore" id="plans" aria-labelledby="plans-title" data-section>
+  <header class="section__head" data-reveal>
+    <p class="eyebrow">{{ t.movements.plans }}</p>
+    <span class="marking" aria-hidden="true">{{ site.markings.plans }}</span>
+    <h2 class="section__title" id="plans-title">{{ t.plans.title | em }}</h2>
+    <p class="section__intro">{{ t.plans.intro }}</p>
+  </header>
+  <div class="stairs" data-stairs>
+    <svg class="stairs__svg" aria-hidden="true" data-stairs-svg>
+      <path class="stairs__track" d=""/>
+      <path class="stairs__draw" d="" pathLength="100"/>
+    </svg>
+    <p class="stairs__start"><span class="pulse" aria-hidden="true" data-stairs-start></span>{{ t.plans.start }}</p>
+    <ol class="stairs__list">
+      {% for s in t.plans.steps %}
+      <li class="step" style="--i:{{ loop.index0 }}" data-reveal data-step><span class="step__dot" aria-hidden="true"></span>
+        <span class="step__n">{{ s.n }}</span>
+        <h3 class="step__t">{{ s.t }}</h3>
+        <p class="step__d">{{ s.d }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+{% if 'contact' in show %}
+<!-- VII. CODA -->
+<section class="section coda" id="contact" aria-labelledby="contact-title" data-section>
+  <header class="section__head" data-reveal>
+    <p class="eyebrow">{{ t.movements.contact }}</p>
+    <span class="marking" aria-hidden="true">{{ site.markings.contact }}</span>
+    <h2 class="section__title" id="contact-title">{{ t.contact.title | em }}</h2>
+    <p class="section__intro">{{ t.contact.intro }}</p>
+  </header>
+  <div class="coda__grid">
+    <div class="coda__side" data-reveal>
+      <a class="gh" href="{{ site.github_url }}" target="_blank" rel="noopener noreferrer" data-magnetic>
+        <svg class="gh__logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        <span class="gh__t">{{ t.contact.github }}<span class="vh"> ({{ t.ui.external }})</span></span>
+        <span class="gh__u">@{{ site.github_user }}</span>
+        <span class="gh__s">{{ t.contact.github_sub }}</span>
+        <svg class="gh__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+      <div class="privacy-note">
+        <h3>{{ t.contact.privacy_title }}</h3>
+        <p>{{ t.contact.privacy_text }}</p>
+        <a href="{{ R }}{{ t.lang }}/privacy.html" class="link-arrow">{{ t.contact.privacy_more }} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <noscript><p class="nojs-contact">{{ t.contact.nojs }} <a href="{{ site.github_url }}" target="_blank" rel="noopener noreferrer">github.com/parymbekasylnaz</a></p></noscript>
+    <form class="form" data-form novalidate data-reveal aria-labelledby="form-title" data-email="{{ site.email }}">
+      <h3 class="form__t" id="form-title">{{ t.contact.form_title }}</h3>
+      <p class="form__summary" data-form-summary role="alert" hidden></p>
+      <div class="field">
+        <label for="f-name">{{ t.contact.name }} <span class="field__req">{{ t.contact.required }}</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="f-name-err">
+        <p class="field__err" id="f-name-err" data-err-for="name"></p>
+      </div>
+      <div class="field">
+        <label for="f-email">{{ t.contact.email }} <span class="field__req">{{ t.contact.required }}</span></label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" aria-describedby="f-email-err">
+        <p class="field__err" id="f-email-err" data-err-for="email"></p>
+      </div>
+      <div class="field">
+        <label for="f-msg">{{ t.contact.message }} <span class="field__req">{{ t.contact.required }}</span></label>
+        <textarea id="f-msg" name="message" rows="5" required minlength="10" maxlength="2000" aria-describedby="f-msg-err f-msg-count"></textarea>
+        <p class="field__row"><span class="field__err" id="f-msg-err" data-err-for="message"></span><span class="field__count" id="f-msg-count" data-count>0 / 2000</span></p>
+      </div>
+      <button class="btn btn--solid btn--wide" type="submit" data-magnetic><span>{{ t.contact.send }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg></button>
+    </form>
+  </div>
+  <div class="backcover" data-reveal>
+    <ol class="backcover__tracks">{% for x in site.tracks %}<li><span>{{ '%02d' % loop.index }}</span> {{ t.tracks[x].t }}</li>{% endfor %}</ol>
+    <div class="backcover__side">
+      <p class="backcover__credits">{{ t.back.credits }}</p>
+      <p class="backcover__rights">{{ t.back.rights }}</p>
+      <div class="barcode" aria-hidden="true"><span class="barcode__bars"></span></div>
+    </div>
+    <span class="backcover__sign" aria-hidden="true">Asylnaz</span>
+  </div>
+</section>
+{% endif %}
+
+{% if 'player' in show %}
+<div class="player" data-player inert role="region" aria-label="{{ t.album.player_label }}">
+  <span class="player__cover" aria-hidden="true">{{ pic(site.cover_photo, '', '56px') }}</span>
+  <span class="player__meta"><span class="player__now">{{ t.album.now }}</span><b data-player-title>01 · {{ t.tracks.prelude.t }}</b><span class="player__artist">{{ t.name.full }}</span></span>
+  <span class="player__ctrl">
+    <button type="button" class="round round--s" data-player-prev aria-label="{{ t.album.prev }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7z"/></svg></button>
+    <button type="button" class="playbtn playbtn--s" data-play aria-pressed="false" aria-label="{{ t.album.play }}" data-label-play="{{ t.album.play }}" data-label-pause="{{ t.album.pause }}">
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+    </button>
+    <button type="button" class="round round--s" data-player-next aria-label="{{ t.album.next }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
+  </span>
+  <label class="player__seek"><span class="vh">{{ t.album.seek }}</span><input type="range" min="0" max="1000" value="0" step="1" data-seek></label>
+  <span class="eq eq--s" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</div>
+{% endif %}
+{% endblock %}

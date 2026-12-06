@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'">
+<meta name="robots" content="noindex">
+<title>404 · {{ langs.en.name.full }}</title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/styles/fonts.css?v={{ v }}">
+<link rel="stylesheet" href="/static/styles/main.css?v={{ v }}">
+</head>
+<body class="page-404">
+<main class="lost" id="main">
+  <p class="lost__code" aria-hidden="true">4<span>♭</span>4</p>
+  <h1 class="lost__t"><span lang="kk">Бет табылмады</span> · <span lang="ru">Страница не найдена</span> · <span lang="en">Page not found</span></h1>
+  <p class="lost__p"><span lang="kk">Бұл нота партитурада жоқ.</span> <span lang="ru">Этой ноты нет в партитуре.</span> <span lang="en">This note is not in the score.</span></p>
+  <nav class="lost__links" aria-label="Тіл · Язык · Language">
+    {% for l in site.langs %}<a class="btn btn--line" href="/{{ l }}/index.html" hreflang="{{ l }}" lang="{{ l }}">{{ langs[l].lang_name }}</a>{% endfor %}
+  </nav>
+</main>
+</body>
+</html>

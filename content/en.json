@@ -1,0 +1,561 @@
+{
+  "lang": "en",
+  "locale": "en_US",
+  "lang_name": "English",
+  "lang_short": "EN",
+  "meta": {
+    "title": "Asylnaz Parymbek · Information Systems student at KBTU",
+    "description": "Personal site of Asylnaz Parymbek, second-year Information Systems student at KBTU in Almaty: education, completed subjects, projects, piano, swimming and plans.",
+    "privacy_title": "Privacy · Asylnaz Parymbek",
+    "privacy_description": "What this personal site publishes, what it deliberately leaves out and what it stores in your browser."
+  },
+  "name": {
+    "first": "Asylnaz",
+    "last": "Parymbek",
+    "patronymic": "Serikkyzy",
+    "full": "Asylnaz Parymbek",
+    "initials": "AP"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "close": "Close",
+    "nav_label": "Main sections",
+    "lang_label": "Language",
+    "theme_to_light": "Switch to light theme",
+    "theme_to_dark": "Switch to dark theme",
+    "sound_on": "Sound is on. Mute",
+    "sound_off": "Sound is off. Unmute",
+    "palette_open": "Open command menu",
+    "palette_hint": "Commands",
+    "palette_placeholder": "Type a section or a command…",
+    "palette_empty": "Nothing found",
+    "palette_group_go": "Go to",
+    "palette_group_lang": "Language",
+    "palette_group_do": "Actions",
+    "palette_footer": "↑↓ to move · Enter to open · Esc to close",
+    "top": "Back to top",
+    "home": "Home",
+    "privacy": "Privacy",
+    "external": "opens in a new tab"
+  },
+  "nav": {
+    "about": "About",
+    "education": "Education",
+    "subjects": "Subjects",
+    "projects": "Projects",
+    "hobbies": "Hobbies",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "movements": {
+    "prelude": "01 · Prelude",
+    "education": "02 · Lanes",
+    "subjects": "03 · Score",
+    "projects": "04 · Singles",
+    "wrapped": "05 · Wrapped",
+    "hobbies": "06 · Intermezzo",
+    "moments": "07 · Moments",
+    "plans": "08 · Encore",
+    "contact": "09 · Coda"
+  },
+  "hero": {
+    "eyebrow": "I · Prelude · Almaty, 2026",
+    "lead": "Second-year Information Systems student at KBTU. I build backend and web projects in Java, Python and TypeScript, play the piano and swim.",
+    "roles_label": "Right now:",
+    "roles": [
+      "Information Systems student",
+      "Java · Python · TypeScript",
+      "pianist",
+      "swimmer",
+      "aiming for NetCracker"
+    ],
+    "cta_projects": "See projects",
+    "cta_piano": "Play the piano",
+    "water_hint": "Touch the water",
+    "keys_label": "Each key opens a section and plays its note",
+    "facts": [
+      {
+        "k": "City",
+        "v": "Almaty",
+        "s": "since August 2026"
+      },
+      {
+        "k": "University",
+        "v": "KBTU · SITE",
+        "s": "Kazakh-British Technical University"
+      },
+      {
+        "k": "Major",
+        "v": "Information Systems",
+        "s": "year 2 · 2026–2027"
+      },
+      {
+        "k": "Code",
+        "v": "Java · Python · TS",
+        "s": "public repositories on GitHub"
+      }
+    ],
+    "ring": "piano · swimming · Information Systems · KBTU · Almaty · "
+  },
+  "marquee": [
+    "Information Systems",
+    "KBTU",
+    "Java",
+    "Python",
+    "TypeScript",
+    "Flask",
+    "React",
+    "piano",
+    "swimming",
+    "volunteering",
+    "Almaty"
+  ],
+  "education": {
+    "title": "Three *lanes* so far",
+    "intro": "Each stage added something: a school where I led volunteers, a first year of IT studies in Astana and now Information Systems in Almaty.",
+    "now": "now",
+    "items": [
+      {
+        "lane": "Lane 1",
+        "period": "until 2025",
+        "place": "Shymkent",
+        "title": "School No. 125",
+        "sub": "Secondary education",
+        "text": "Finished school in Shymkent. Headed the school volunteer department and organised help for families and social initiatives."
+      },
+      {
+        "lane": "Lane 2",
+        "period": "2025–2026",
+        "place": "Astana",
+        "title": "Astana IT University",
+        "sub": "First year, IT track",
+        "text": "First year of IT studies: programming fundamentals, university mathematics and English. The base for everything that followed."
+      },
+      {
+        "lane": "Lane 3",
+        "period": "2026 – now",
+        "place": "Almaty",
+        "title": "Kazakh-British Technical University",
+        "sub": "School of Information Technology and Engineering (SITE) · Information Systems · year 2",
+        "text": "Moved to Almaty in August 2026 to continue the degree at KBTU, in the Information Systems programme at SITE."
+      }
+    ]
+  },
+  "subjects": {
+    "title": "Completed subjects, written as a *score*",
+    "intro": "Fourteen courses in three voices. Pick a note to read what the course covered. Grades are deliberately not published.",
+    "filters": {
+      "all": "All",
+      "prog": "Programming",
+      "math": "Mathematics",
+      "gen": "General education"
+    },
+    "view_score": "Score",
+    "view_list": "List",
+    "view_label": "View",
+    "count_label": "courses",
+    "detail_hint": "Pick any note on the staff",
+    "legend": "Each note is a course. Its colour is the voice, its height is just for melody.",
+    "items": {
+      "pp1": {
+        "t": "Programming Principles I",
+        "d": "Core programming: variables and types, conditions, loops, functions, strings and lists, and breaking a problem into small testable steps."
+      },
+      "pp2": {
+        "t": "Programming Principles II",
+        "d": "The next step: working with files and modules, recursion, more complex data structures and building small complete programs."
+      },
+      "oop": {
+        "t": "Object-Oriented Programming and Design",
+        "d": "Classes and objects, encapsulation, inheritance, polymorphism, interfaces and abstract classes, basic design principles and UML class diagrams, practised in Java."
+      },
+      "ads": {
+        "t": "Algorithms and Data Structures",
+        "d": "Time and space complexity, linked lists, stacks, queues, trees, hash tables, sorting and searching algorithms, and graph basics."
+      },
+      "db": {
+        "t": "Databases",
+        "d": "The relational model, ER modelling, SQL queries, keys and constraints, normalisation and transactions in a relational DBMS."
+      },
+      "ict": {
+        "t": "Information and Communication Technologies",
+        "d": "How computers, operating systems and networks work, the internet and the web, information security basics and digital tools for study and work."
+      },
+      "calc1": {
+        "t": "Calculus 1",
+        "d": "Limits and continuity, derivatives and their applications, and an introduction to integrals."
+      },
+      "calc2": {
+        "t": "Calculus 2",
+        "d": "Integration techniques, applications of integrals, sequences and series."
+      },
+      "linalg": {
+        "t": "Linear Algebra for Engineers",
+        "d": "Matrices and determinants, systems of linear equations, vector spaces, linear transformations, eigenvalues and eigenvectors."
+      },
+      "discrete": {
+        "t": "Discrete Structures",
+        "d": "Logic and proofs, sets, relations and functions, induction, combinatorics and graph theory: the mathematics behind algorithms."
+      },
+      "english": {
+        "t": "Foreign Language: English (B1)",
+        "d": "Academic and everyday English at B1 level: reading, writing, listening and speaking."
+      },
+      "history": {
+        "t": "History of Kazakhstan",
+        "d": "The history of Kazakhstan from ancient times to independence and the modern state."
+      },
+      "socpol": {
+        "t": "Socio-Political Knowledge Module",
+        "d": "Four short courses: political science, sociology, cultural studies and psychology."
+      },
+      "pe": {
+        "t": "Physical Education",
+        "d": "Regular physical training as part of the curriculum."
+      }
+    }
+  },
+  "projects": {
+    "title": "Repertoire",
+    "intro": "Public repositories on GitHub. Each card says what the project does and what it was built with.",
+    "filter_all": "All",
+    "open": "Open on GitHub",
+    "items": {
+      "smart-campus": {
+        "t": "Smart Campus Room Checker",
+        "kind": "Web app",
+        "d": "Read-only room availability checker: choose a room and a time slot and get a clear answer with the reasons a slot is taken. Capacity and equipment filters, per-room timelines, a test mode with a fixed clock and unit tests for each acceptance criterion."
+      },
+      "books": {
+        "t": "Books Admin Panel",
+        "kind": "Final exam project",
+        "d": "Full-stack Flask panel with session login, admin and user roles, paginated book lists, a JSON REST endpoint and Telegram notifications on new registrations. Code is split into models, controllers and services."
+      },
+      "fitness": {
+        "t": "Personal Fitness Tracker",
+        "kind": "OOP project",
+        "d": "Java application for managing workouts: user profiles, adding workouts, search by name, filtering active workouts and sorting by calories burned, with a PostgreSQL connection over JDBC."
+      },
+      "ads": {
+        "t": "Linked List Workshop",
+        "kind": "ADS practice",
+        "d": "A singly linked list written from scratch in Python: prepend, append, insert at a position, search, remove by value, merge two lists and reverse in place."
+      }
+    },
+    "all": "All projects in detail"
+  },
+  "hobbies": {
+    "title": "Intermezzo: *piano* and water",
+    "intro": "Away from code there are two things: the piano and the pool.",
+    "piano_title": "Piano",
+    "piano_text": "I play the piano. The keyboard below is real: click, tap or use your computer keys. Record a phrase and play it back.",
+    "piano_keys_hint": "Click a key first, then letters A S D F G H J K L ; play white notes and W E T Y U O P play black ones. Works on any keyboard layout.",
+    "piano_label": "Two-octave piano keyboard",
+    "btn_elise": "Für Elise, opening",
+    "btn_record": "Record",
+    "btn_stop": "Stop",
+    "btn_play": "Play back",
+    "btn_clear": "Clear",
+    "staff_label": "Last notes you played",
+    "piano_note": "Sound is synthesised in your browser with the Web Audio API. Für Elise by Ludwig van Beethoven is in the public domain.",
+    "swim_title": "Swimming",
+    "swim_text": "Swimming is how I reset after a long day. The swimmer in this pool keeps count while the page is open.",
+    "swim_counter": "laps on this page",
+    "swim_label": "Animated pool with a swimmer",
+    "activities_title": "Activities and milestones",
+    "activities": [
+      {
+        "t": "Head of the volunteer department",
+        "s": "School No. 125, Shymkent",
+        "d": "Led the school volunteer team: coordinated help for families and took part in social initiatives."
+      },
+      {
+        "t": "First year of IT studies completed",
+        "s": "Astana IT University",
+        "d": "Programming, mathematics and English in the first university year."
+      },
+      {
+        "t": "Continued at KBTU",
+        "s": "SITE · Information Systems",
+        "d": "Moved to Almaty and continued the degree in the second year."
+      },
+      {
+        "t": "Projects published on GitHub",
+        "s": "Java · Python · TypeScript",
+        "d": "From a console Java app to a Flask panel and a tested React application."
+      }
+    ]
+  },
+  "plans": {
+    "title": "Encore: what comes *next*",
+    "intro": "Three steps, in this order.",
+    "start": "Here now",
+    "steps": [
+      {
+        "n": "01",
+        "t": "Graduate from KBTU",
+        "d": "Finish the Information Systems degree with solid engineering fundamentals and real projects."
+      },
+      {
+        "n": "02",
+        "t": "Internship at NetCracker",
+        "d": "Join the NetCracker internship and work on a real product with an engineering team."
+      },
+      {
+        "n": "03",
+        "t": "Work at a strong IT company",
+        "d": "Grow into an engineer trusted with real systems and real users."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Coda: say *hello*",
+    "intro": "The quickest way to reach me is GitHub. The form prepares a message in your email app; nothing is sent to or stored on this site.",
+    "github": "GitHub",
+    "github_sub": "Code, projects and contact",
+    "form_title": "Write a message",
+    "name": "Your name",
+    "email": "Your email",
+    "message": "Message",
+    "send": "Prepare message",
+    "required": "required",
+    "privacy_title": "Privacy in one paragraph",
+    "privacy_text": "No cookies, no analytics, no trackers. Your browser remembers only the language, theme and sound setting you choose. Phone number, home address, grades and documents are not published here on purpose.",
+    "privacy_more": "Full privacy statement",
+    "nojs": "The form needs JavaScript. You can reach Asylnaz through her GitHub profile."
+  },
+  "footer": {
+    "made": "Built and tested in Almaty",
+    "time": "Almaty time",
+    "egg": "psst: type a·s·y·l",
+    "palette": "Commands"
+  },
+  "privacy": {
+    "eyebrow": "Privacy",
+    "title": "What this site shares, and what it does not",
+    "updated": "Last updated: 6 December 2026",
+    "sections": [
+      {
+        "h": "Published on purpose",
+        "p": "Full name, city, university, major and year, previous school and university, completed subjects (without grades), hobbies, volunteering, public GitHub projects, plans and a few personal photos."
+      },
+      {
+        "h": "Left out on purpose",
+        "p": "Phone number, home address, student ID, grades, documents, private photos and any information about other people."
+      },
+      {
+        "h": "Photos",
+        "p": "All photos are Asylnaz's own and were chosen by her for this site. They were cropped to leave out other people and re-saved without metadata (no location or device data)."
+      },
+      {
+        "h": "Stored in your browser",
+        "p": "In localStorage: the chosen language (saved whenever you open a language version), the theme, the sound setting and the subjects view (staff or list). In sessionStorage: whether the intro was already shown in this tab. Nothing leaves your device and you can clear it in browser settings at any time."
+      },
+      {
+        "h": "Cookies and analytics",
+        "p": "None. The site loads no third-party scripts, fonts or trackers. Fonts are self-hosted."
+      },
+      {
+        "h": "Contact form",
+        "p": "The form does not send anything to a server and needs JavaScript. With a contact address set it opens your own email app with the message prepared; otherwise it copies the text to your clipboard and opens Asylnaz's GitHub profile, so you decide where to send it."
+      },
+      {
+        "h": "External links",
+        "p": "Links to GitHub open in a new tab. GitHub has its own privacy policy."
+      }
+    ],
+    "back": "Back to the main page"
+  },
+  "js": {
+    "theme_light": "Light theme",
+    "theme_dark": "Dark theme",
+    "sound_on": "Sound on",
+    "sound_off": "Sound off",
+    "rec_start": "Recording. Play something.",
+    "rec_done": "Recorded {n} notes",
+    "rec_empty": "Nothing recorded yet",
+    "copied": "Message copied to your clipboard. Her GitHub profile is opening in a new tab.",
+    "err_name": "Enter your name (at least 2 characters).",
+    "err_email": "Enter a valid email, for example name@mail.com.",
+    "err_message": "Write at least 10 characters.",
+    "err_summary": "Please fix the highlighted fields.",
+    "ok_mailto": "Opening your email app…",
+    "egg": "You found the secret. Bravo!",
+    "cmd_theme": "Toggle light / dark theme",
+    "cmd_sound": "Toggle sound",
+    "cmd_elise": "Play Für Elise",
+    "cmd_top": "Back to top",
+    "cmd_privacy": "Privacy statement",
+    "cmd_github": "Open GitHub",
+    "mail_subject": "Hello from your website"
+  },
+  "moments": {
+    "eyebrow": "07 · Moments",
+    "title": "*Moments*",
+    "intro": "A few favourite frames. Drag the strip or use the arrows, open any photo to see it larger.",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "close": "Close",
+    "open": "Open photo",
+    "counter": "{i} of {n}",
+    "label": "Photo gallery"
+  },
+  "photos": {
+    "portrait": "Asylnaz smiling over her shoulder in front of the glass sphere in Astana",
+    "graduation": "Asylnaz at her school graduation evening in a peach dress",
+    "aitu": "Asylnaz in an AITU sweatshirt leaning against lockers at the university",
+    "almaty-cafe": "Asylnaz sitting on a bench outside a café with a laptop and an iced coffee",
+    "expo": "Asylnaz in an AITU sweatshirt in front of the glass sphere of the EXPO pavilion in Astana",
+    "gown": "Asylnaz on a staircase in a long blush gown with a flowing cape",
+    "flowers": "Asylnaz in a burgundy top in front of a wall of pink flowers",
+    "black-dress": "Mirror selfie of Asylnaz in a black off-shoulder dress",
+    "eighteen": "Asylnaz with bouquets of roses and balloons on her 18th birthday",
+    "yellow": "Mirror selfie of Asylnaz in a pale yellow top",
+    "selfie": "Close-up selfie of Asylnaz outdoors in the evening"
+  },
+  "album": {
+    "kind": "Album",
+    "edition": "Information Systems Edition",
+    "meta": "Almaty · 2026 · 9 tracks",
+    "sticker": "Side A · KBTU",
+    "note": "← that's me",
+    "play": "Play",
+    "pause": "Pause",
+    "tracklist": "Tracklist",
+    "side_a": "Side A",
+    "side_b": "Side B",
+    "now": "Now playing",
+    "prev": "Previous track",
+    "next": "Next track",
+    "player_label": "Site player",
+    "seek": "Position on the page",
+    "intro_tap": "Tap to drop the needle",
+    "intro_skip": "Skip intro",
+    "record_label": "Spinning record with a photo of Asylnaz",
+    "cover_label": "Album cover with a photo of Asylnaz",
+    "meet": "meet the artist",
+    "top_left": "Information Systems · KBTU",
+    "top_right": "Selected works · 2026",
+    "fig": "fig. 01 · Astana"
+  },
+  "tracks": {
+    "prelude": {
+      "t": "Prelude",
+      "d": "About me, as lyrics"
+    },
+    "education": {
+      "t": "Lanes",
+      "d": "Shymkent · Astana · Almaty"
+    },
+    "subjects": {
+      "t": "Score",
+      "d": "14 completed courses"
+    },
+    "projects": {
+      "t": "Singles",
+      "d": "Projects on GitHub"
+    },
+    "wrapped": {
+      "t": "Wrapped",
+      "d": "2026 in numbers"
+    },
+    "hobbies": {
+      "t": "Intermezzo",
+      "d": "Piano and swimming"
+    },
+    "moments": {
+      "t": "Moments",
+      "d": "Photos"
+    },
+    "plans": {
+      "t": "Encore",
+      "d": "What comes next"
+    },
+    "contact": {
+      "t": "Coda",
+      "d": "Say hello"
+    }
+  },
+  "lyrics": {
+    "title": "The *lyrics*",
+    "credits": "Credits",
+    "lines": [
+      "Hi, I'm Asylnaz.",
+      "Second-year Information Systems student at KBTU.",
+      "From Shymkent, through Astana, to Almaty.",
+      "I write Java, Python and TypeScript.",
+      "I play the piano.",
+      "I swim.",
+      "At school I headed the volunteer department.",
+      "Next: an internship at NetCracker."
+    ]
+  },
+  "wrapped": {
+    "title": "Asylnaz Wrapped *2026*",
+    "intro": "Every visit to a record store ends with a receipt. Here is 2026, itemised.",
+    "prev": "Previous card",
+    "next": "Next card",
+    "pause": "Pause",
+    "play": "Play",
+    "label": "Story cards",
+    "slides": [
+      {
+        "k": "Asylnaz Wrapped",
+        "b": "2026",
+        "s": "A year of Information Systems, in numbers."
+      },
+      {
+        "k": "Top languages",
+        "b": "Java\nPython\nTypeScript",
+        "s": "From public repositories on GitHub."
+      },
+      {
+        "k": "Courses completed",
+        "b": "14",
+        "s": "6 programming · 4 mathematics · 4 general"
+      },
+      {
+        "k": "Cities",
+        "b": "3",
+        "s": "Shymkent → Astana → Almaty"
+      },
+      {
+        "k": "Universities",
+        "b": "2",
+        "s": "AITU → KBTU (SITE)"
+      },
+      {
+        "k": "Featured projects",
+        "b": "4",
+        "s": "TypeScript · Python · Java"
+      },
+      {
+        "k": "Top genre",
+        "b": "Backend\n& Web",
+        "s": "Flask · React · Java OOP"
+      },
+      {
+        "k": "Next release",
+        "b": "NetCracker",
+        "s": "Internship: the goal for the coming years."
+      }
+    ],
+    "r_store": "ASYLNAZ RECORDS",
+    "r_sub": "KBTU · SITE · Almaty",
+    "r_order": "Order",
+    "r_total": "Total",
+    "r_total_v": "1 debut album",
+    "r_thanks": "Thank you for listening ♡",
+    "r_cashier": "Cashier: Asylnaz"
+  },
+  "singles": {
+    "written": "Written in",
+    "produced": "Produced with",
+    "single": "Single"
+  },
+  "back": {
+    "credits": "All tracks written and performed by Asylnaz Parymbek.",
+    "rights": "℗ & © 2026 Asylnaz Parymbek · Almaty"
+  }
+}

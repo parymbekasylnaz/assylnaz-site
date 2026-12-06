@@ -1,0 +1,29 @@
+%% Component diagram: build time and run time
+flowchart LR
+  subgraph Build["Build time: python build.py"]
+    C1["content/site.json<br/>shared data"]
+    C2["content/kk.json · ru.json · en.json<br/>all visible text"]
+    T["templates/*.j2<br/>Jinja2 markup"]
+    B["build.py<br/>validate (key parity, lint)<br/>render · version assets"]
+    C1 --> B
+    C2 --> B
+    T --> B
+  end
+  B --> OUT["public/<br/>static HTML, CSS, JS, fonts, photos, .htaccess"]
+  OUT --> HOST["InfinityFree (Apache, HTTPS)"]
+  subgraph Runtime["Run time: browser, ES modules"]
+    MAIN["main.js<br/>wires features with safe()"] --> UI["ui.js<br/>theme, header, nav spy, reveal,<br/>langs, form, filters"]
+    MAIN --> AL["album.js<br/>intro, player, lyrics"]
+    MAIN --> PI["piano.js"] --> AU["audio.js<br/>Web Audio synth"]
+    MAIN --> SC["score.js<br/>subjects staff/list"] --> AU
+    MAIN --> G["gallery.js<br/>strip + lightbox"]
+    MAIN --> SW["swim.js"]
+    MAIN --> PA["palette.js<br/>Ctrl+K menu"]
+    UI --> ST["store.js<br/>safe storage wrapper"]
+    AL --> AU
+  end
+  HOST --> Runtime
+  subgraph Tests["Quality"]
+    PY["tests/ (pytest + Playwright + axe-core)"] --> OUT
+    CI["GitHub Actions"] --> PY
+  end

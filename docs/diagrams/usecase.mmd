@@ -1,0 +1,24 @@
+%% Use-case diagram (drawn as a flowchart: Mermaid has no native use-case type)
+flowchart LR
+  R(["Recruiter"]) --- U1(("View introduction"))
+  R --- U2(("Browse projects"))
+  R --- U5(("Contact Asylnaz"))
+  T(["Teacher"]) --- U3(("Check education and subjects"))
+  T --- U6(("Read privacy statement"))
+  V(["Any visitor"]) --- U4(("Switch language"))
+  V --- U7(("Play piano / music"))
+  V --- U8(("View photos"))
+  U2 -.include.-> U9(("Open GitHub repository"))
+  U5 -.include.-> U10(("Validate form input"))
+  subgraph System["Personal website"]
+    U1
+    U2
+    U3
+    U4
+    U5
+    U6
+    U7
+    U8
+    U9
+    U10
+  end

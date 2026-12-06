@@ -1,0 +1,23 @@
+{% extends "base.html.j2" %}
+{% block title %}{{ t.meta.privacy_title }}{% endblock %}
+{% block description %}{{ t.meta.privacy_description }}{% endblock %}
+{% block body_class %}page-privacy{% endblock %}
+{% block main %}
+<section class="doc" id="top" aria-labelledby="privacy-title">
+  <div class="doc__in">
+    <p class="eyebrow" data-reveal><span class="eyebrow__dot" aria-hidden="true"></span>{{ t.privacy.eyebrow }}</p>
+    <h1 class="doc__title" id="privacy-title" data-reveal>{{ t.privacy.title }}</h1>
+    <p class="doc__updated" data-reveal>{{ t.privacy.updated }}</p>
+    <div class="doc__grid">
+      {% for s in t.privacy.sections %}
+      <section class="doc__card" data-reveal style="--i:{{ loop.index0 }}">
+        <span class="doc__n" aria-hidden="true">{{ '%02d' % loop.index }}</span>
+        <h2>{{ s.h }}</h2>
+        <p>{{ s.p }}</p>
+      </section>
+      {% endfor %}
+    </div>
+    <a class="btn btn--line" href="{{ R }}{{ t.lang }}/index.html" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg><span>{{ t.privacy.back }}</span></a>
+  </div>
+</section>
+{% endblock %}

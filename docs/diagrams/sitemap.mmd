@@ -1,0 +1,24 @@
+%% Sitemap: every language has the same structure
+flowchart TD
+  ROOT["/index.html<br/>language gate (remembers last language)"] --> KK["/kk/"]
+  ROOT --> RU["/ru/"]
+  ROOT --> EN["/en/"]
+  subgraph LANG["Language folder (same for kk / ru / en)"]
+    HOME["index.html · single scroll"]
+    PROJ["projects.html · full project details"]
+    PRIV["privacy.html · privacy statement"]
+    HOME --> S1["#top · hero"]
+    HOME --> S2["#prelude · about"]
+    HOME --> S3["#education · lanes"]
+    HOME --> S4["#subjects · score of 14 courses"]
+    HOME --> S5["#projects · shelf of 4 projects"]
+    HOME --> S6["#wrapped · year receipt"]
+    HOME --> S7["#hobbies · piano, swimming, volunteering"]
+    HOME --> S8["#moments · photos + lightbox"]
+    HOME --> S9["#plans · next steps"]
+    HOME --> S10["#contact · GitHub, form, privacy note"]
+    S5 --> PROJ
+    S10 --> PRIV
+  end
+  EN --> LANG
+  ROOT -.-> E404["/404.html · trilingual"]
